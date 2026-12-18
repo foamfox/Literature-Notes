@@ -4,7 +4,7 @@
 - [[Internal Flow]] — 轴流、离心、喘振、叶尖泄漏
 - [[External Flow]] — 飞机外流
 - [[AI Fluids]] — 代理模型、神经网络、参数优化
-- [[HPC]] — MPI、GPU、国家网格、负载均衡
+- [[HPC|高性能计算]] — CUDA、异构编程、MPI、多 GPU、负载均衡与 CFD 性能测试
 - [[Concepts]] — 全速势方程、DG、LES、高斯积分
 - [[Tools|软件工具与框架]] — 按工具名称查找用途、配置和使用示例
 

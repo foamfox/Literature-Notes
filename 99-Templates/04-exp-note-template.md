@@ -1,6 +1,6 @@
 ---
 type: failure
-subtype: experiment  # experiment / bug / benchmark / validation / crash
+subtype: experiment  # experiment / bug / validation / crash
 status: open / resolved / workaround / wontfix / recurring
 created: "{{ date | format('YYYY-MM-DD') }}"
 severity:  # 故障排查时选填 low / medium / high / critical
@@ -10,6 +10,8 @@ source: ""  # 项目/算例来源，如 Tranair CRM-WB
 ---
 
 # {{title}}
+
+%% 一般实验和故障排查使用本模板。性能对照与扩展性测试用 06a Benchmark，追踪热点与等待原因用 06b Profiling。 %%
 
 > **来源**: {{source}}  
 > **状态**: ⭕ open / ✅ resolved / 🔧 workaround / ❌ wontfix / 🔄 recurring  

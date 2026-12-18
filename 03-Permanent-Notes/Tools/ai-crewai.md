@@ -4,71 +4,120 @@ subtype: tool
 source: web
 status: 🟢成熟
 created: "2026-12-07"
+updated: "2026-12-14"
 tags: [CrewAI, agent, workflow, Python]
 domain: [人工智能, 软件工程]
 related-concepts: ["[[ai-agent_vs_script|Agent 执行与脚本自动化]]"]
 ---
 
-# CrewAI 如何组织智能体协作
+# CrewAI 如何让多个 Agent 一起完成任务
 
-CrewAI 是一个开源 Python 框架。它用 **Crew** 把角色、工具和任务组织成一个能交付结果的团队，用 **Flow** 把团队接入应用流程。以撰写技术博客为例，研究员和作者在 Crew 内分工。若还要根据引用检查结果决定交稿或退回补证，就可以把这条规则写进 Flow。[官方项目说明](https://pypi.org/project/crewai/) · [Flows](https://docs.crewai.com/v1.15.50/en/concepts/flows)
+**CrewAI 是一个用 Python 编写的智能体编排框架。** 这里的“编排”，就是安排谁先做、把结果交给谁，以及满足什么条件才能继续。你可以把这些安排写进 Python 程序，调用 `crew.kickoff()` 启动一次任务。[^crew]
 
-## 一个 Crew 怎样完成一篇文章
+## 谁在干活，谁在安排下一步？
 
-菜鸟教程用“Python 数据清洗”演示两项任务。研究员先整理缺失值、重复记录等问题及处理方法，作者再根据研究报告写入门文章。沿着一次执行看，几个核心对象各有明确作用。[菜鸟教程原例](https://www.runoob.com/ai-agent/crewai-agent.html)
+假设你要写一篇数据清洗教程。看到下面这张表，初学者可能会问，**两行的订单号相同，能删掉其中一行吗？**
 
-| 对象 | 在例子中负责什么 |
+| 订单号 | 明细编号 | 商品 |
+| --- | --- | --- |
+| A01 | 001 | 键盘 |
+| A01 | 002 | 鼠标 |
+
+沿用菜鸟教程的分工，让研究员查依据，作者写解释。两位成员组成一个团队（`Crew`），各自负责一项任务（`Task`）。先把表格的说明交给研究员。[^tutorial]
+
+> 资料 S1　每行记录一条商品明细。同一订单可以有多条明细，每条明细有独立编号。
+
+1. **研究员读资料。** “根据 S1，一行代表一条商品明细。仅凭订单号相同，无法判定两行重复。”
+2. **CrewAI 传递结果。** 程序取得研究员的回答，放进写作任务的上下文。作者接到任务时能读到这条依据。
+3. **作者写教程。** “顾客一次买了键盘和鼠标，所以同一个订单号出现了两次。如果按订单号去重，就会把其中一件商品从订单里删掉。”
+
+研究员和作者是两个 **Agent**，可以共用同一个大语言模型。CrewAI 调用模型时，分别传入各自的角色说明、任务和材料。这里的先后顺序已经写在程序里，无需额外调用一个主 Agent 来决定轮到谁。[^agents] [^process]
+
+## 已经有主 Agent，为什么还要 CrewAI？
+
+只写一次教程，直接让主 Agent 分派研究和写作任务就能完成。假如每天都要把一批资料写成教程，而且要求**每篇文章引用的资料编号都能在当天的清单中查到**，就有理由把这条规则写成程序，每次交稿前都执行。
+
+例如，今天只提供了 S1，作者却引用了 S2。可以在写作任务上配置一个 Python 校验函数（`guardrail`），发现 S2 缺失就把错误反馈给作者，并限制重试次数。即使编号全部有效，仍要核对原文是否支持文章的结论。[^tasks]
+
+| 想控制什么 | 在 CrewAI 里怎么做 |
 | --- | --- |
-| Agent（智能体） | 研究员和作者可以使用同一个语言模型。两者用 `role`、`goal`、`backstory` 说明职责、目标和背景，各自能调用的外部能力由工具配置决定。 |
-| Task（任务） | 研究任务交付报告，写作任务交付文章。`description` 描述要做的事，`expected_output` 描述交付物。直接定义任务时应提供这两个字段。 |
-| Process（执行方式） | 例子采用 `Process.sequential`。团队按任务列表先研究、后写作；写作任务用 `context=[research_task]` 明确选取研究报告作为上下文。 |
-| Crew（团队） | 汇集成员、任务及执行方式。调用 `crew.kickoff()` 后，返回的 `CrewOutput` 既有最终文本，也保留各任务的输出。 |
+| 每次都先研究，再写作 | 用顺序模式 `Process.sequential`，按任务列表执行。 |
+| 读完材料再决定由谁补充证据 | 用层级模式 `Process.hierarchical`，指定管理者（`manager_agent`）或供框架创建管理者的模型（`manager_llm`），由管理者分派和审核任务。 |
+| 检查通过就保存，缺少资料就转人工处理 | 用 `Flow` 把团队接入整个应用，由 Python 根据检查结果选择下一步。 |
+| 写作时程序中断，希望复用研究结果 | 预先启用检查点，例如 `checkpoint=True`。从研究任务完成后的检查点恢复，就能接着写作。 |
 
-下面是任务交接的 Python 片段。假定已创建研究员 `researcher`、作者 `writer` 并配置可用模型，`material` 是调用方准备好的资料文本。这个改写直接提供研究材料，便于看清信息从哪里进入团队。
+**主 Agent 分派任务和程序控制流程可以同时使用。** 比如，管理者判断还缺哪方面的资料，程序检查引用编号并决定能否交稿。已有系统若能执行这些规则，引入 CrewAI 的收益主要取决于它能省去多少调度、校验和恢复代码。[^process] [^flow] [^checkpoint]
+
+## 在 Python 里，两个 Agent 怎么交接？
+
+下面把前面的例子写成一个顺序执行的团队（`Crew`）。运行前需要安装 CrewAI 和所选模型的依赖，配置相应凭据。示例从环境变量 `CREW_MODEL` 读取模型标识，这个变量名由示例自行约定。[^llms]
 
 ```python
-from crewai import Crew, Process, Task
+import os
+from crewai import Agent, Crew, Process, Task
+
+model = os.environ["CREW_MODEL"]
+researcher = Agent(
+    role="研究员",
+    goal="从资料中找出判断重复记录的依据",
+    backstory="你熟悉订单明细表，重视每一行代表什么。",
+    llm=model,
+)
+writer = Agent(
+    role="教程作者",
+    goal="用具体例子解释数据清洗规则",
+    backstory="你的读者刚开始学习用 Python 处理表格。",
+    llm=model,
+)
 
 research_task = Task(
     agent=researcher,
-    description="阅读给定资料，提取每种数据质量问题及其处理依据。资料：{material}",
-    expected_output="一份清单，每项包含问题、处理办法及对应的资料原句。",
+    description="阅读资料，判断能否仅凭订单号去重。资料为 {material}",
+    expected_output="一句判断、理由和资料编号。",
 )
 write_task = Task(
     agent=writer,
-    description="根据研究清单写一篇入门文章，为每种处理办法说明适用条件。",
-    expected_output="一篇按数据质量问题分节的 Markdown 文章。",
+    description="同一订单有键盘和鼠标两条明细。根据研究结论，解释按订单号去重的后果。",
+    expected_output="一段给初学者看的说明，保留资料编号。",
     context=[research_task],
 )
+
 crew = Crew(
     agents=[researcher, writer],
     tasks=[research_task, write_task],
     process=Process.sequential,
 )
+material = "S1 每行记录一条商品明细。同一订单可以有多条明细，每条明细有独立编号。"
 result = crew.kickoff(inputs={"material": material})
+
+print(result.tasks_output[0].raw)  # 研究员的判断和依据
+print(result.raw)                 # 作者交付的正文
 ```
 
-这次执行留下两个可检查的结果。若文章把“删除重复行”写成了普遍规则，可以先看 `result.tasks_output[0].raw` 中的研究清单，再看 `result.raw` 中的文章，判断适用条件是在哪一步丢失的。即使两个角色都关闭 `allow_delegation`，上述交接也能成立。该开关控制智能体能否在执行时把工作委托给其他成员，任务上下文则由 `context` 指定。[Agents](https://docs.crewai.com/v1.15.50/en/concepts/agents) · [Tasks](https://docs.crewai.com/v1.15.50/en/concepts/tasks) · [Crews](https://docs.crewai.com/v1.15.50/en/concepts/crews)
+在顺序模式下，`tasks=[research_task, write_task]` 决定**谁先做**，`context=[research_task]` 指定**作者能读到哪份结果**。即使关闭成员间的主动委派（`allow_delegation=False`），框架仍会照常传递研究结果。[^tasks] [^crew]
 
-## 何时使用层级协作，何时引入 Flow
+**怎么判断哪一步出了错？** 假如成稿说“订单号相同就删掉一行”，先读第一条打印结果。研究员已经写错，就回查输入资料和研究任务。研究员写对了，作者却漏掉“明细编号不同”这个条件，就查写作任务拿到的上下文和改写要求。
 
-| 工作中的决定 | 对应机制 | 博客例子 |
-| --- | --- | --- |
-| 谁先做、谁接手，设计时已经清楚 | `Process.sequential` 按列表推进，可显式指定上游任务输出 | 研究员先交报告，作者随后成稿 |
-| 需要在运行时决定由谁补充材料、谁复核 | `Process.hierarchical` 由管理者分派并审核工作，需要配置 `manager_llm` 或 `manager_agent` | 管理者读到资料缺口后，把补证工作交给合适的成员 |
-| 下一步取决于可写成代码的条件 | Flow 用 `@start()` 标记入口，`@listen(...)` 响应上一步完成，`@router(...)` 根据结果选择分支 | 用 Python 检查引用编号是否存在于来源清单，把缺失项存入 `self.state`，有缺项时走补证分支 |
+这段代码只演示任务交接。`expected_output` 告诉模型应该交付什么。上文的编号校验和断点恢复都需要另行配置。
 
-选型时可以先问“谁有依据做这个决定”。固定的检查规则可直接写进 Python。需要阅读材料、权衡其相关性的部分可以交给 Agent。让 Flow 的一个步骤调用 Crew，就能保留明确的交稿条件，同时让团队自行完成资料整理。[Processes](https://docs.crewai.com/v1.15.50/en/concepts/processes) · [Flows](https://docs.crewai.com/v1.15.50/en/concepts/flows)
+## 对照菜鸟教程时容易遇到的差异
 
-## 阅读教程时值得核对的细节
+- **资料从哪里来？** 示例通过 `inputs` 传入 S1。菜鸟教程的第一个例子给研究员设定了查找最新资料的目标，但没有配置搜索工具。需要联网检索时，要给它接入可用的检索工具。[^tutorial] [^agents]
+- **配置一定要写进 Python 吗？** 可以直接写 Python，也可以使用配置文件。按官方 v1.15.52 文档，`crewai create crew <name>` 默认生成 `crew.jsonc` 和独立的 Agent 配置。添加 `--classic` 可以生成教程里的 `crew.py` 和 YAML 配置。CrewAI 核心框架独立于 LangChain。[^crew] [^package]
+- **不同任务能同时做吗？** 互相独立的任务可以设置 `async_execution=True`。例如，两名研究员可以各读一份资料，作者再汇总。顺序和层级是 `Process` 的两种模式，异步执行是单项任务的设置。[^process] [^tasks]
 
-- **框架依赖。** 菜鸟教程把 CrewAI 描述为基于 LangChain 构建。CrewAI 项目方将核心框架列为独立实现；复用教程中的集成代码时，按所选模型和工具核对额外依赖。[项目方在 PyPI 的说明](https://pypi.org/project/crewai/)
-- **异步执行。** 官方 `Process` 枚举列出 `sequential` 和 `hierarchical`。需要让相互独立的任务异步执行时，可在 Task 上设置 `async_execution=True`；依赖多项结果的汇总任务应通过 `context` 指明上游。[Process 源码](https://raw.githubusercontent.com/crewAIInc/crewAI/main/lib/crewai/src/crewai/process.py) · [Tasks](https://docs.crewai.com/v1.15.50/en/concepts/tasks)
-- **“研究员”能获取哪些资料。** 教程的第一个 Python 示例给研究员设置了检索目标，但代码里没有为它配置搜索工具。若文章要引用最新资料，应提供可追溯的输入，或接入检索工具并保留出处。`expected_output` 能说明要给出引用；若还要自动检查引用编号，可以用函数型 `guardrail` 核验。编号检查通过之后，结论是否得到原文支持仍需逐项核读。[Agents](https://docs.crewai.com/v1.15.50/en/concepts/agents) · [Task Guardrails](https://docs.crewai.com/v1.15.50/en/concepts/tasks#task-guardrails)
-- **项目目录随版本变化。** 教程展示的 `agents.yaml`、`tasks.yaml` 和 `crew.py` 属于经典项目结构。在官方 v1.15.50 文档中，`crewai create crew <name>` 默认生成 `crew.jsonc` 和独立的 Agent 配置，添加 `--classic` 可生成教程所示结构。[Crews](https://docs.crewai.com/v1.15.50/en/concepts/crews)
+## 相关笔记与来源
 
-## 知识关联与资料范围
+[[ai-agent_vs_script|Agent 执行与脚本自动化]] 进一步讨论工程流程中的分工，例如由脚本检查数值是否超出阈值，由 Agent 结合日志分析可能原因。
 
-[[ai-agent_vs_script|Agent 执行与脚本自动化]]讨论工程流程中哪些判断交给模型、哪些步骤交给脚本。CrewAI 提供了一个具体例子：研究员可以解释资料，Flow 中的 Python 函数可以逐项核对引用编号，两者的结果都能保留下来供复查。
+接口说明于 2026-12-14 对照 CrewAI v1.15.52 文档核查。订单明细和 S1 是为解释任务交接构造的示例，文中的预期回答未调用模型实测。
 
-本文以菜鸟教程《CrewAI 制作智能体》为案例，接口说明按上引 CrewAI v1.15.50 官方文档核对，并查阅项目方发布说明及 `Process` 源码。核查日期为 2026-12-07。代码片段用于解释任务交接，未调用模型实测。
+[^tutorial]: 菜鸟教程，[《CrewAI 制作智能体》](https://www.runoob.com/ai-agent/crewai-agent.html)。原例用研究员和作者协作撰写 Python 数据清洗教程。
+[^crew]: CrewAI，[Crews](https://docs.crewai.com/en/concepts/crews) · [团队执行源码 crew.py](https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/crew.py)。
+[^agents]: CrewAI，[Agents](https://docs.crewai.com/en/concepts/agents)。
+[^process]: CrewAI，[Processes](https://docs.crewai.com/en/concepts/processes) · [Process 枚举源码](https://raw.githubusercontent.com/crewAIInc/crewAI/main/lib/crewai/src/crewai/process.py)。
+[^tasks]: CrewAI，[Tasks](https://docs.crewai.com/en/concepts/tasks)，含任务上下文、输出校验和异步执行。
+[^flow]: CrewAI，[Flows](https://docs.crewai.com/en/concepts/flows)，含状态管理与条件分支。
+[^checkpoint]: CrewAI，[Checkpointing](https://docs.crewai.com/en/concepts/checkpointing)，含中断后恢复研究和写作任务的示例。
+[^llms]: CrewAI，[LLMs](https://docs.crewai.com/en/concepts/llms)，含各模型提供方的依赖与凭据配置。
+[^package]: CrewAI，[PyPI 项目说明](https://pypi.org/project/crewai/)。

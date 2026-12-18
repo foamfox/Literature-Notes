@@ -3,7 +3,7 @@ type: permanent
 subtype: comparison
 status: 🟢成熟
 created: 2026-12-04
-tags: [计算机体系结构, 半导体, 并行计算]
+tags: [计算机体系结构, 半导体, 并行计算, hpc]
 domain: [计算机科学, 高性能计算]
 compared-entities: [Moore 定律, Dennard 缩放定律, Amdahl 定律]
 comparison-type: mixed

@@ -4,7 +4,7 @@ subtype: method
 source: web
 status: 🟢成熟
 created: "2026-12-04"
-tags: [TLA+, 形式化验证, 模型检查, 并行CFD, 代理模型优化]
+tags: [TLA+, 形式化验证, 模型检查, 并行CFD, 代理模型优化, hpc]
 domain: [软件工程, 并行计算, CFD, 工程优化]
 aliases: [TLA+ 形式化验证, TLC 模型检查]
 ---

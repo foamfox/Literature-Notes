@@ -3,8 +3,7 @@ type: permanent
 subtype: concept
 source: web/ai/video/expert/talking
 status: 🟡种子 / 🟢成熟 / ⭐核心
-created:
-  '{ date | format("YYYY-MM-DD") }':
+created: "{{date:YYYY-MM-DD}}"
 tags: []
 domain: []
 related-concepts: []
@@ -70,4 +69,4 @@ $$
 
 ---
 
-*创建: {{date | format("YYYY-MM-DD")}}*
+*创建: {{date:YYYY-MM-DD}}*

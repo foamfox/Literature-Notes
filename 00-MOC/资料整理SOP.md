@@ -1,7 +1,7 @@
 ---
 type: workflow
 created: "2026-10-28"
-updated: "2026-12-07"
+updated: "2026-12-14"
 tags: [knowledge-management, workflow]
 ---
 
@@ -51,6 +51,26 @@ tags: [knowledge-management, workflow]
 AI 根据笔记目的选择项目模板、确定文件名与目录并直接写入。多篇材料不自动等于 comparison；没有特定偏好时，让 AI 自行选择即可。模板与目录的对应规则见 [skill 的“选择模板和目标目录”](../.agents/skills/literature-notes/SKILL.md#2-选择模板和目标目录)。
 
 以某款软件、库或框架为主题时，笔记归入 `03-Permanent-Notes/Tools/`，可按工具名称查找。例如，CrewAI 的组件、配置和用法归入工具笔记，通用的多智能体协作原理归入概念笔记。[工具笔记模板](../99-Templates/03e-tool-note-template.md) · [CrewAI 归档示例](../03-Permanent-Notes/Tools/ai-crewai.md)
+
+### CUDA 与异构编程资料
+
+多篇资料可以一起发送。若有目标平台、代码版本、测试日志或对照结果，一并提供即可。整理后的专题入口见 [高性能计算](HPC.md)。
+
+```text
+把这些 CUDA 资料按问题合并归档。重点解释线程如何对应网格点、数据何时可以复用，以及换到其他平台后哪些结论仍然成立。
+```
+
+```text
+根据附件中的 CPU 和 GPU 运行记录整理基准测试。核对结果误差，分别比较内核、含传输的计算阶段和端到端耗时，标明缺少的对照。
+```
+
+```text
+用 06b 整理这份性能剖析报告。追踪耗时最长的时间步，分析 GPU 空闲时主机和各个 MPI 进程在做什么。区分直接观测和待验证的解释，给出下一步对照实验。
+```
+
+若同时有正常计时日志和剖析报告，可以一起发。注明对应的代码版本、算例或运行编号，便于对照 [06a 性能基准测试](../99-Templates/06a-benchmark-note-template.md) 与 [06b 性能剖析](../99-Templates/06b-profiling-note-template.md)。
+
+其他项目记录可用 [代码分析模板](../99-Templates/05-code-note-template.md) 或 [实验与故障排查模板](../99-Templates/04-exp-note-template.md)。
 
 ## 3. 查看与修订
 

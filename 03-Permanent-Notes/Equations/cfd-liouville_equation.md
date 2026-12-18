@@ -7,7 +7,7 @@ created: "2026-12-03"
 aliases: [Liouville 方程, 刘维尔方程, Liouville equation]
 tags: [Liouville, 相空间, 概率守恒, 气体动理学]
 domain: [统计物理, 经典力学, 流体力学]
-related-equations: ["[[cfd-bbgky_hierarchy|BBGKY 层级方程]]", Hamilton 正则方程, 连续性方程]
+related-equations: ["[[cfd-boltzmann_equation#2. BBGKY 层级推导|BBGKY 层级方程]]", Hamilton 正则方程, 连续性方程]
 ---
 
 # Liouville 方程（刘维尔方程）
@@ -95,9 +95,9 @@ $$
 
 讲义中常见的 $\partial_tP_N+\{P_N,H\}=0$ 就是这一行的简写，大括号叫**泊松括号**，在这里代表上式中的求和项。分子之间的相互作用已经包含在 $H$ 中。以光滑的两体势能为例，总相互作用势能对某分子位置的负梯度，就是其他分子作用在它身上的合力。[MIT 第 7 讲，式 III.9–10](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/resources/lecture-7/)
 
-若只关心分子 1，就把其他 $N-1$ 个分子的位置和动量积分掉，得到单分子边缘分布 $P_1$。难点在于分子 2 对分子 1 的力取决于**两者**的位置。积分以后，这项力需要用两者同时出现的概率 $P_2$ 来加权，所以 $P_1$ 的方程会含有 $P_2$。按同样办法保留两个、三个或更多分子的状态，就得到 [[cfd-bbgky_hierarchy|BBGKY 层级方程]]。在这一步，仍然没有假设分子独立。[MIT 第 8 讲，§III.C，式 III.23–28](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/resources/lecture-8/)
+若只关心分子 1，就把其他 $N-1$ 个分子的位置和动量积分掉，得到单分子边缘分布 $P_1$。难点在于分子 2 对分子 1 的力取决于**两者**的位置。积分以后，这项力需要用两者同时出现的概率 $P_2$ 来加权，所以 $P_1$ 的方程会含有 $P_2$。按同样办法保留两个、三个或更多分子的状态，就得到 [[cfd-boltzmann_equation#2. BBGKY 层级推导|BBGKY 层级方程]]。在这一步，仍然没有假设分子独立。[MIT 第 8 讲，§III.C，式 III.23–28](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/resources/lecture-8/)
 
-两篇笔记使用的坐标稍有不同。这里用的是笛卡尔位置和正则动量，BBGKY 笔记用的是位置和速度。在普通的定质量分子模型中 $\mathbf p=m\mathbf v$，因此 $d^3\mathbf p=m^3d^3\mathbf v$。换坐标时，密度也要换算，使“密度乘以体积元”给出的概率相同。
+两篇笔记使用的坐标稍有不同。这里用的是笛卡尔位置和正则动量，《Boltzmann 方程推导》用的是位置和速度。在普通的定质量分子模型中 $\mathbf p=m\mathbf v$，因此 $d^3\mathbf p=m^3d^3\mathbf v$。换坐标时，密度也要换算，使“密度乘以体积元”给出的概率相同。
 
 ## 资料来源
 
