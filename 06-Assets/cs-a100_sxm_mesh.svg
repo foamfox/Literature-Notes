@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+<title id="title">A100 · SXM4 四卡直连</title>
+<desc id="desc">每两张卡直连。GPU 0 的 12 条 NVLink 平分给另外三张卡，每对双向 200 GB/s。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1000" height="480" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<line x1="0" y1="70" x2="1000" y2="70" stroke="#ccd8e4" stroke-width="1.5"/>
+<text x="32" y="45" text-anchor="start" font-size="27" font-weight="700" fill="#00786f">02</text>
+<text x="92" y="45" text-anchor="start" font-size="28" font-weight="700" fill="#142d45">SXM4 四卡直连</text>
+<text x="966" y="44" text-anchor="end" font-size="21" font-weight="700" fill="#00645f">A100  ·  GPU 0 直连 3 张卡</text>
+<line x1="202" y1="352" x2="798" y2="352" stroke="#91a8bf" stroke-width="4"/>
+<line x1="798" y1="144" x2="798" y2="352" stroke="#91a8bf" stroke-width="4"/>
+<line x1="738" y1="168" x2="262" y2="328" stroke="#91a8bf" stroke-width="4"/>
+<line x1="202" y1="144" x2="798" y2="144" stroke="#00786f" stroke-width="5"/>
+<line x1="202" y1="144" x2="202" y2="352" stroke="#00786f" stroke-width="5"/>
+<line x1="262" y1="168" x2="738" y2="328" stroke="#f8fafc" stroke-width="15"/>
+<line x1="262" y1="168" x2="738" y2="328" stroke="#00786f" stroke-width="5"/>
+<rect x="122" y="112" width="160" height="64" rx="10" fill="#00645f" stroke="#00645f" stroke-width="2.4"/>
+<text x="202" y="153" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">GPU 0</text>
+<rect x="718" y="112" width="160" height="64" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="798" y="153" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 1</text>
+<rect x="122" y="320" width="160" height="64" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="202" y="361" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 2</text>
+<rect x="718" y="320" width="160" height="64" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="798" y="361" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 3</text>
+<rect x="435" y="127" width="130" height="34" rx="2" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<text x="500" y="151" text-anchor="middle" font-size="21" font-weight="700" fill="#00645f">200 GB/s</text>
+<rect x="137" y="231" width="130" height="34" rx="2" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<text x="202" y="255" text-anchor="middle" font-size="21" font-weight="700" fill="#00645f">200 GB/s</text>
+<rect x="300" y="186" width="130" height="34" rx="2" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<text x="365" y="210" text-anchor="middle" font-size="21" font-weight="700" fill="#00645f">200 GB/s</text>
+<text x="500" y="337" text-anchor="middle" font-size="19" font-weight="400" fill="#435c71">每条线代表 4 条 NVLink</text>
+<line x1="32" y1="422" x2="968" y2="422" stroke="#ccd8e4" stroke-width="1.5"/>
+<text x="500" y="459" text-anchor="middle" font-size="22" font-weight="700" fill="#142d45">每对双向 200 GB/s，GPU 0 的三组直连合计 600 GB/s</text>
+</g>
+</svg>

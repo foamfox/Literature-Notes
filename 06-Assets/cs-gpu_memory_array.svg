@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d">
+<title id="t">同一个纹素，两种访问接口</title>
+<desc id="d">纹理对象与表面对象都映射到第 2 列第 1 行。</desc>
+<defs><marker id="a205aa0" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#205aa0"/></marker><marker id="a006d67" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#006d67"/></marker><marker id="a994816" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#994816"/></marker><marker id="a435c71" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#435c71"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1000" height="620" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<text x="32" y="44" font-size="28" text-anchor="start" fill="#142d45" font-weight="700">同一个纹素，两种访问接口</text>
+<text x="32" y="82" font-size="20" text-anchor="start" fill="#435c71" font-weight="400">单通道 float，坐标从 0 开始。图中展示逻辑索引，底层布局由驱动决定。</text>
+<rect x="24" y="112" width="405" height="330" rx="14" fill="#ffffff" stroke="#bfcedb" stroke-width="1.6"/>
+<text x="226" y="150" font-size="24" text-anchor="middle" fill="#142d45" font-weight="700">CUDA Array A</text>
+<text x="125" y="191" font-size="18" text-anchor="middle" fill="#435c71" font-weight="400">x = 0</text>
+<text x="62" y="230" font-size="17" text-anchor="middle" fill="#435c71" font-weight="400">y = 0</text>
+<rect x="90" y="202" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="125" y="233" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="167" y="202" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="202" y="233" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="244" y="202" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="279" y="233" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="321" y="202" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="356" y="233" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<text x="202" y="191" font-size="18" text-anchor="middle" fill="#435c71" font-weight="400">x = 1</text>
+<text x="62" y="286" font-size="17" text-anchor="middle" fill="#435c71" font-weight="400">y = 1</text>
+<rect x="90" y="258" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="125" y="289" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="167" y="258" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="202" y="289" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="244" y="258" width="70" height="48" rx="6" fill="#fff0dd" stroke="#994816" stroke-width="1.6"/>
+<text x="279" y="289" font-size="21" text-anchor="middle" fill="#994816" font-weight="700">123</text>
+<rect x="321" y="258" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="356" y="289" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<text x="279" y="191" font-size="18" text-anchor="middle" fill="#435c71" font-weight="400">x = 2</text>
+<text x="62" y="342" font-size="17" text-anchor="middle" fill="#435c71" font-weight="400">y = 2</text>
+<rect x="90" y="314" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="125" y="345" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="167" y="314" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="202" y="345" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="244" y="314" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="279" y="345" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="321" y="314" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="356" y="345" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<text x="356" y="191" font-size="18" text-anchor="middle" fill="#435c71" font-weight="400">x = 3</text>
+<text x="62" y="398" font-size="17" text-anchor="middle" fill="#435c71" font-weight="400">y = 3</text>
+<rect x="90" y="370" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="125" y="401" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="167" y="370" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="202" y="401" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="244" y="370" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="279" y="401" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<rect x="321" y="370" width="70" height="48" rx="6" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="356" y="401" font-size="21" text-anchor="middle" fill="#435c71" font-weight="400">·</text>
+<path d="M316 282H463V188H510" stroke-width="2.6" stroke="#205aa0" fill="none" stroke-linejoin="round"/>
+<path d="M510 363H463V282H316" stroke-width="2.6" stroke="#006d67" fill="none" stroke-linejoin="round"/>
+<rect x="310" y="276" width="12" height="12" rx="6" fill="#994816" stroke="none" stroke-width="1.6"/>
+<rect x="510" y="112" width="466" height="155" rx="10" fill="#e7f0fc" stroke="none" stroke-width="1.6"/>
+<text x="534" y="149" font-size="23" text-anchor="start" fill="#205aa0" font-weight="700">Texture  ·  只读采样</text>
+<text x="534" y="193" font-size="21" text-anchor="start" fill="#142d45" font-weight="400">tex2D&lt;float&gt;(tex, 2.5f, 1.5f)</text>
+<text x="534" y="233" font-size="19" text-anchor="start" fill="#435c71" font-weight="400">非归一化坐标，点采样取纹素中心</text>
+<rect x="510" y="287" width="466" height="155" rx="10" fill="#dff4ee" stroke="none" stroke-width="1.6"/>
+<text x="534" y="324" font-size="23" text-anchor="start" fill="#006d67" font-weight="700">Surface  ·  读写</text>
+<text x="534" y="368" font-size="21" text-anchor="start" fill="#142d45" font-weight="400">surf2Dread&lt;float&gt;(surf, 8, 1)</text>
+<text x="534" y="408" font-size="19" text-anchor="start" fill="#435c71" font-weight="400">横向偏移 2 × 4 B，纵向仍为行号</text>
+<rect x="24" y="485" width="280" height="65" rx="10" fill="#dff4ee" stroke="none" stroke-width="1.6"/>
+<text x="164" y="524.85" font-size="21" text-anchor="middle" fill="#006d67" font-weight="700">内核 A 写 surface</text>
+<path d="M309 517H360" stroke-width="2.6" stroke="#435c71" fill="none" stroke-linejoin="round" marker-end="url(#a435c71)"/>
+<rect x="366" y="485" width="268" height="65" rx="10" fill="#edf2f6" stroke="none" stroke-width="1.6"/>
+<text x="500" y="524.5" font-size="20" text-anchor="middle" fill="#142d45" font-weight="700">同一流中顺序执行</text>
+<path d="M640 517H691" stroke-width="2.6" stroke="#435c71" fill="none" stroke-linejoin="round" marker-end="url(#a435c71)"/>
+<rect x="696" y="485" width="280" height="65" rx="10" fill="#e7f0fc" stroke="none" stroke-width="1.6"/>
+<text x="836" y="524.85" font-size="21" text-anchor="middle" fill="#205aa0" font-weight="700">内核 B 采样 texture</text>
+<text x="500" y="591" font-size="19" text-anchor="middle" fill="#435c71" font-weight="400">两个对象共用一份数据。先写后采样时，用有序的内核边界保证可见性。</text>
+</g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc">
+<title id="title">A100 · SXM4 八卡经 NVSwitch 互连</title>
+<desc id="desc">八张 GPU 分别连接全部六颗交换芯片，每张 GPU 到每颗芯片有两条 NVLink。绿色高亮 GPU 0 和 GPU 7 之间的六组并行路径。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1000" height="570" rx="0" fill="#f8fafc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<line x1="0" y1="70" x2="1000" y2="70" stroke="#ccd8e4" stroke-width="1.5"/>
+<text x="32" y="45" text-anchor="start" font-size="27" font-weight="700" fill="#00786f">03</text>
+<text x="92" y="45" text-anchor="start" font-size="28" font-weight="700" fill="#142d45">SXM4 八卡经 NVSwitch 互连</text>
+<text x="966" y="44" text-anchor="end" font-size="21" font-weight="700" fill="#00645f">A100  ·  GPU 0 经交换可达 7 张卡</text>
+<line x1="325" y1="160" x2="101.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="1"/>
+<line x1="347" y1="160" x2="255.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="2"/>
+<line x1="369" y1="160" x2="409.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="3"/>
+<line x1="391" y1="160" x2="563.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="4"/>
+<line x1="413" y1="160" x2="717.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="5"/>
+<line x1="435" y1="160" x2="871.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="1" data-switch="6"/>
+<line x1="565" y1="160" x2="128.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="1"/>
+<line x1="587" y1="160" x2="282.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="2"/>
+<line x1="609" y1="160" x2="436.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="3"/>
+<line x1="631" y1="160" x2="590.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="4"/>
+<line x1="653" y1="160" x2="744.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="5"/>
+<line x1="675" y1="160" x2="898.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="2" data-switch="6"/>
+<line x1="805" y1="160" x2="155.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="1"/>
+<line x1="827" y1="160" x2="309.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="2"/>
+<line x1="849" y1="160" x2="463.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="3"/>
+<line x1="871" y1="160" x2="617.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="4"/>
+<line x1="893" y1="160" x2="771.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="5"/>
+<line x1="915" y1="160" x2="925.5" y2="258" stroke="#afc1d3" stroke-width="2.3" data-gpu="3" data-switch="6"/>
+<line x1="85" y1="414" x2="74.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="1"/>
+<line x1="107" y1="414" x2="228.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="2"/>
+<line x1="129" y1="414" x2="382.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="3"/>
+<line x1="151" y1="414" x2="536.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="4"/>
+<line x1="173" y1="414" x2="690.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="5"/>
+<line x1="195" y1="414" x2="844.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="4" data-switch="6"/>
+<line x1="325" y1="414" x2="101.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="1"/>
+<line x1="347" y1="414" x2="255.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="2"/>
+<line x1="369" y1="414" x2="409.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="3"/>
+<line x1="391" y1="414" x2="563.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="4"/>
+<line x1="413" y1="414" x2="717.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="5"/>
+<line x1="435" y1="414" x2="871.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="5" data-switch="6"/>
+<line x1="565" y1="414" x2="128.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="1"/>
+<line x1="587" y1="414" x2="282.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="2"/>
+<line x1="609" y1="414" x2="436.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="3"/>
+<line x1="631" y1="414" x2="590.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="4"/>
+<line x1="653" y1="414" x2="744.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="5"/>
+<line x1="675" y1="414" x2="898.5" y2="316" stroke="#afc1d3" stroke-width="2.3" data-gpu="6" data-switch="6"/>
+<line x1="85" y1="160" x2="74.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="1"/>
+<line x1="107" y1="160" x2="228.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="2"/>
+<line x1="129" y1="160" x2="382.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="3"/>
+<line x1="151" y1="160" x2="536.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="4"/>
+<line x1="173" y1="160" x2="690.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="5"/>
+<line x1="195" y1="160" x2="844.5" y2="258" stroke="#00786f" stroke-width="4" data-gpu="0" data-switch="6"/>
+<line x1="805" y1="414" x2="155.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="1"/>
+<line x1="827" y1="414" x2="309.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="2"/>
+<line x1="849" y1="414" x2="463.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="3"/>
+<line x1="871" y1="414" x2="617.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="4"/>
+<line x1="893" y1="414" x2="771.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="5"/>
+<line x1="915" y1="414" x2="925.5" y2="316" stroke="#00786f" stroke-width="4" data-gpu="7" data-switch="6"/>
+<rect x="47" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="115" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 1</text>
+<rect x="201" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="269" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 2</text>
+<rect x="355" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="423" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 3</text>
+<rect x="509" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="577" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 4</text>
+<rect x="663" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="731" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 5</text>
+<rect x="817" y="258" width="136" height="58" rx="8" fill="#fff1df" stroke="#b36b2a" stroke-width="2"/>
+<text x="885" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#854309">NVSwitch 6</text>
+<rect x="58" y="100" width="164" height="60" rx="10" fill="#00645f" stroke="#00645f" stroke-width="2.4"/>
+<text x="140" y="139" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">GPU 0</text>
+<rect x="298" y="100" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="380" y="139" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 1</text>
+<rect x="538" y="100" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="620" y="139" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 2</text>
+<rect x="778" y="100" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="860" y="139" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 3</text>
+<rect x="58" y="414" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="140" y="453" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 4</text>
+<rect x="298" y="414" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="380" y="453" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 5</text>
+<rect x="538" y="414" width="164" height="60" rx="10" fill="#eaf2fd" stroke="#205aa0" stroke-width="2.4"/>
+<text x="620" y="453" text-anchor="middle" font-size="26" font-weight="700" fill="#205aa0">GPU 6</text>
+<rect x="778" y="414" width="164" height="60" rx="10" fill="#dbf4ed" stroke="#00645f" stroke-width="2.4"/>
+<text x="860" y="453" text-anchor="middle" font-size="26" font-weight="700" fill="#00645f">GPU 7</text>
+<line x1="32" y1="512" x2="968" y2="512" stroke="#ccd8e4" stroke-width="1.5"/>
+<text x="500" y="549" text-anchor="middle" font-size="20" font-weight="700" fill="#142d45">每条线代表 2 条 NVLink。GPU 0 经 6 颗交换芯片到 GPU 7，双向最高 600 GB/s</text>
+</g>
+</svg>
